@@ -68,7 +68,8 @@ async function callGeminiText({
   responseSchema = null,
   temperature = 0.7
 }) {
-  const apiKey = '';
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY || "";
+
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TEXT_MODEL}:generateContent?key=${apiKey}`;
 
   const payload = {
